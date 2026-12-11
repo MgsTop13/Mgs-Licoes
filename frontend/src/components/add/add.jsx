@@ -10,7 +10,6 @@ export default function Add({ onClose, school }) {
     const [data, setData] = useState('');
     const [carregando, setCarregando] = useState(false)
     const [nameUser, setNameUser] = useState('');
-
     async function Enviar() {
         if (!nomeLicao || !materia || !descricao || !data) {
             return alert("Preencha todos os campos obrigatórios!");
@@ -23,7 +22,7 @@ export default function Add({ onClose, school }) {
                 description: descricao.trim(),
                 materia: materia.trim(),
                 data: data.trim(),
-                escola: school
+                escola: school.toLowerCase().trim()
             })
             setCarregando(true);
             alert("Atividade enviada!")

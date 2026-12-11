@@ -5,16 +5,14 @@
     text-align: center;
 
     .licoes {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        flex-wrap: wrap;
-        gap: 30px;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 25px;
         padding-top: 2%;
         width: 100%;
 
         .dados {
-            flex: 1 1 calc(33.33% - 2rem);
+            flex: 1 1 calc(33.33% - 1rem);
             display: flex;
             flex-direction: column;
             background-color: #087f8c83;
