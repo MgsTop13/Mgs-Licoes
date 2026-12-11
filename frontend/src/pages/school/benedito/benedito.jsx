@@ -1,101 +1,54 @@
 import "./benedito.scss";
 import "../../../scss/global.scss";
 import "../../../scss/fonts.scss";
-import { Link } from "react-router";
+
 import { useState, useEffect } from "react";
 import api from "../../../axios.js"
-import { useNavigate, useLocation } from "react-router";
-import Cabecalho2 from "../../../components/headerPages/index.jsx";
+
 import Add from "../../../components/add/add.jsx";
 import Del from "../../../components/del/del.jsx";
+import Header from "../../../components/header";
+const page = "Benedito";
 
 export default function Benedito() {
-    const [token, setToken] = useState(localStorage.getItem("token"));
     const [licao, setLicao] = useState([]);
-    const [aprovado, setAprovado] = useState()
-    const [page, setPage] = useState('')
-    const [modalAdd, setModalAdd] = useState(false)
-    const [modalDel, setModalDel] = useState(null)
-    
-    const navigate = useNavigate();
-    const url = useLocation();
+    const [modalAdd, setModalAdd] = useState(false);
+    const [modalDel, setModalDel] = useState(null);
+    const [loading, setLoading] = useState(false);
 
-    function dividir() {
-        const pageAtual = url.pathname;
-        setPage(pageAtual.slice(1))
-    }
+    const [error, setError] = useState({ error: " ", details: " " })
 
     async function CarregarLicoes() {
         try {
             const response = await api.get(`/CarregarLicoes/${page}`);
-            setLicao(response.data.atividades.data)
+            setLicao(response.data.taskInfo)
         } catch (error) {
+            setError(error)
             console.error(error);
         }
     }
 
-    async function decodeToken() {
-        try {
-            const response = await api.post("/TestarToken", {
-                token
-            })
-            const format = response.data.dados.benedito
-            if (format === false) {
-                alert("Você não tem permissão!")
-                return navigate('/');
-            }
-            setAprovado(format)
-        } catch (error) {
-            console.error(error)
-        }
-        await CarregarLicoes() 
-        if (licao == [] || licao.length == 0) {
-            return alert("Nenhuma atividade salva!")
-        }
-    }
 
-    useEffect(() => {
-        dividir();
-    }, [url.pathname])
-
-    function ShowmodalAdd() {
+    function ShowModalAdd() {
         setModalAdd(prev => !prev);
-    }
-
-    const closemodalAdd = () => {
-        setModalAdd(false)
     }
 
     const ShowModalDel = (id) => {
         setModalDel(id)
-        //setModalDel(prev => !prev);
     }
-    
+
     const closeModalDel = () => {
         setModalDel(null)
     }
 
-    useEffect(() => {
-        if (!token) {
-            alert("Faça login 1º")
-            navigate("/login")
-        }
-    }, [navigate])
-
-    useEffect(() => {
-        if (page){
-            decodeToken();
-            CarregarLicoes();
-        }
-    }, [page])
+    const closeModalAdd = () => {
+        setModalAdd(false)
+    }
 
     return (
         <main className="benedito">
-            <Cabecalho2
-                nomePage={`${page}`}
-            />
-
-            <section className={`licoes ${modalAdd || modalDel ? "modalAddAberto" : "modalAddFechado"}`} >
+            <Header page={"Benedito"} />
+            <section className="licoes">
                 {licao.map((licao) => {
                     const dataFormatada = new Date(licao.data_entrega).toLocaleDateString("pt-BR", {
                         day: "2-digit",
@@ -122,21 +75,22 @@ export default function Benedito() {
                 })}
             </section>
             <div className="botoes">
-                <button onClick={decodeToken && CarregarLicoes}>Carregar lições</button>
-                <button onClick={ShowmodalAdd}>
+                <button onClick={CarregarLicoes}>Carregar lições</button>
+                <button onClick={ShowModalAdd}>
                     {modalAdd ? "Fechar" : "Adicionar Lição"}
                 </button>
             </div>
             {modalAdd && (
                 <Add
-                    onClose={closemodalAdd}
-                    school={page}
+                    onClose={closeModalAdd}
+                    school="Benedito"
                 />
             )}
             {modalDel && (
                 <Del
                     onClose={closeModalDel}
                     nameLicao={modalDel}
+                    school="Benedito"
                 />
             )}
         </main>

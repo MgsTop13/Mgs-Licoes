@@ -4,40 +4,40 @@ import api from "../../axios.js"
 import { useNavigate } from "react-router";
 
 
-export default function Del({onClose, nameLicao}) {
+export default function Del({ onClose, nameLicao, school }) {
     const [token, setToken] = useState(localStorage.getItem("token"));
-    const navigate = useNavigate(); 
-    function name(){
-        console.log("NOME RECEBIDO: ", nameLicao)
-    }
+    const navigate = useNavigate();
 
-    async function Deletar(){
-        if(!token){
-            alert("Faça login!") 
-            return navigate("/Login")        
+    async function Deletar() {
+        if (!token) {
+            alert("Faça login!")
+            return navigate("/Login")
         }
-        try{
+        try {
             const response = await api.delete(`/DeletarLicao/${nameLicao}/${token}`)
-            if(response.data === "Token invalido"){
+            if (response.data === "Token invalido") {
                 alert("Faça login novamente!")
                 return navigate("/Login")
             }
 
-            if(response.data.banco.error === null){
+            if (response.data.banco.error === null) {
                 alert("Atividade deletada!")
+                onClose();
             }
-        } catch(error){
+        } catch (error) {
             console.error(error)
         }
     }
 
     return (
-        <div className="div-remover">
-            <section className="page-remover">
-                <h1>Você tem certeza que quer remover a atividade {nameLicao}?</h1>
-                <button onClick={Deletar}>Sim</button>
+        <div className="modal-overlay" onClick={onClose}>
+            <section className="modal" onClick={(e) => e.stopPropagation()}>
+                <div className="page-remover">
+                    <h1>Você tem certeza que quer remover a atividade "{nameLicao}"?</h1>
+                    <button onClick={Deletar}>Sim, remover</button>
+                </div>
+                <button className="fechar" onClick={onClose}>Cancelar</button>
             </section>
-            <button className="Fechar" onClick={onClose}>Fechar</button>
         </div>
     );
 }

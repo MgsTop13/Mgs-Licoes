@@ -1,50 +1,60 @@
-.div-remover {
-    position: absolute;
-    left: 25%;
-    top: 20%;
-    height: 320px;
-    width: 420px;
-    overflow: hidden;
-    border-radius: 12px;
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.6);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+.modal {
+    width: 100%;
+    max-width: 420px;
     background-color: #075963;
     box-shadow: -3px 5px 10px #01262b;
+    border-radius: 16px;
     border: 2px solid #181818;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: modalSlideIn 0.3s ease-out;
+
+    @keyframes modalSlideIn {
+        from {
+            opacity: 0;
+            transform: scale(0.95) translateY(-20px);
+        }
+        to {
+            opacity: 1;
+            transform: scale(1) translateY(0);
+        }
+    }
 
     .page-remover {
-        overflow: hidden;
         display: flex;
         flex-direction: column;
         align-items: center;
-        padding: 25px;
+        padding: 25px 20px;
         text-align: center;
         width: 100%;
-        margin-top: 40px;
+        box-sizing: border-box;
 
         h1 {
-            font-size: 1.2rem;
+            font-size: 1.1rem;
             color: #fff;
-        }
-
-        input {
-            padding: 10px;
-            width: 100%;
-            border-radius: 8px;
-            border: 1px solid #333;
-            margin-bottom: 15px;
-            text-align: center;
-            background-color: #f5f5f5;
-            transition: 0.3s;
-
-            &:focus {
-                outline: none;
-                border-color: #e07a5f;
-                box-shadow: 0px 0px 5px #e07a5f;
-            }
+            margin: 0 0 20px 0;
+            line-height: 1.4;
         }
 
         button {
             background-color: #c1292e;
-            padding: 10px 20px;
+            padding: 12px 24px;
             border: 1px solid black;
             border-radius: 8px;
             transition: 0.3s;
@@ -54,38 +64,110 @@
             cursor: pointer;
             width: 100%;
             max-width: 300px;
+            font-size: 1rem;
 
             &:hover {
-                transform: scale(1.05);
+                transform: scale(1.02);
                 background-color: #a32024;
             }
         }
     }
-}
 
-@media (max-width: 768px) {
-    .div-remover {
+    .fechar {
+        width: 100%;
+        max-width: 300px;
+        margin: 0 auto 20px;
+        padding: 12px;
+        background-color: #444;
+        color: #fff;
+        border: 1px solid #333;
+        border-radius: 8px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.3s;
 
-        .page-remover {
-            width: 90%;
-
-            input,
-            button {
-                font-size: 1rem;
-            }
+        &:hover {
+            background-color: #555;
         }
     }
 }
 
-/* 📱 Responsividade extra */
-@media (max-width: 480px) {
-    .div-remover {
+/* 📱 Responsividade */
+@media (max-width: 768px) {
+    .modal-overlay {
+        padding: 15px;
+    }
 
+    .modal {
+        max-width: 100%;
+        border-radius: 14px;
 
         .page-remover {
+            padding: 20px 15px;
 
-            input,
+            h1 {
+                font-size: 1rem;
+            }
+
             button {
+                padding: 14px;
+                font-size: 1rem;
+            }
+        }
+
+        .fechar {
+            padding: 14px;
+            font-size: 1rem;
+        }
+    }
+}
+
+@media (max-width: 480px) {
+    .modal-overlay {
+        padding: 10px;
+        align-items: flex-end;
+    }
+
+    .modal {
+        max-height: 90vh;
+        border-radius: 12px;
+        animation: modalSlideUp 0.3s ease-out;
+
+        @keyframes modalSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(100%);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .page-remover {
+            padding: 18px 12px;
+
+            h1 {
+                font-size: 0.95rem;
+            }
+
+            button {
+                padding: 16px;
+                font-size: 1rem;
+            }
+        }
+
+        .fechar {
+            padding: 16px;
+            font-size: 1rem;
+        }
+    }
+}
+
+@media (max-width: 360px) {
+    .modal {
+        .page-remover {
+            h1 {
                 font-size: 0.9rem;
             }
         }
