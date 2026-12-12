@@ -5,7 +5,9 @@ import cors from "cors"
 const api = express();
 const porta = 5010;
 
-api.use(cors());
+api.use(cors(
+    process.env.frontEndUrl
+));
 api.use(express.json());
 
 adicionarRotas(api);

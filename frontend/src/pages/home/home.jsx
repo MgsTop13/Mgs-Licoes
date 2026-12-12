@@ -17,8 +17,7 @@ export default function Home() {
     const [modal, setModal] = useState(false);
 
     function Funcionamento() {
-        alert("Caso demorar por mais de 5 minutos, contate o ADM para solucionar errors!")
-        alert(`Para acessar as escolas, clique ao botão de "Pedir acesso" e aguarde 2 dias ou contate ao ADM`)
+        alert("Seila, voces sabem usar")
     }
 
     function ShowModal() {

@@ -8,7 +8,7 @@ export default function Header({ page }) {
         <>
             {!isHome && (
                 <header className="header1">
-                    <Link to="/">
+                    <Link to="/" className="link">
                         <span>Voltar</span>
                     </Link>
                     <div className="PageAtual">
@@ -19,7 +19,7 @@ export default function Header({ page }) {
 
             )}
             {isHome && (
-                <header className="header1">
+                <header className="header1-home">
                     <div className="PageAtual">
                         <h1>{page}</h1>
                     </div>

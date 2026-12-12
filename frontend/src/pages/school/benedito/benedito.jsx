@@ -19,12 +19,15 @@ export default function Benedito() {
     const [error, setError] = useState({ error: " ", details: " " })
 
     async function CarregarLicoes() {
+        setLoading(true);
         try {
             const response = await api.get(`/CarregarLicoes/${page}`);
             setLicao(response.data.taskInfo)
         } catch (error) {
             setError(error)
             console.error(error);
+        } finally{
+            setLoading(false);
         }
     }
 
@@ -47,7 +50,7 @@ export default function Benedito() {
 
     return (
         <main className="benedito">
-            <Header page={"Benedito"} />
+            <Header page={page} />
             <section className="licoes">
                 {licao.map((licao) => {
                     const dataFormatada = new Date(licao.data_entrega).toLocaleDateString("pt-BR", {
@@ -57,42 +60,38 @@ export default function Benedito() {
                     });
                     return (
                         <section className="dados" key={licao.id_licao}>
-                            <h2>Titulo</h2>
-                            <h3>{licao.titulo_licao}</h3>
-                            <h2>Descrição</h2>
-                            <h3>{licao.descricao_licao}</h3>
-                            <h2>Matéria</h2>
-                            <h3>{licao.materia}</h3>
-                            <h2>Data de entrega</h2>
-                            <h3>{dataFormatada}</h3>
-                            <h2>Autor</h2>
-                            <h3>{licao.name}</h3>
-                            <div className="remover" onClick={() => ShowModalDel(licao.titulo_licao)}>
-                                <h5>{modalDel ? "Fechar" : "Remover"}</h5>
+                            {/* Topo: botão remover + matéria + data */}
+                            <div className="card-topo">
+                                <div className="remover" onClick={() => ShowModalDel(licao.titulo_licao)}>
+                                    {/* Ícone X pode ser um SVG ou texto */}
+                                    <span>✕</span>
+                                </div>
+                                <span className="materia">{licao.materia}</span>
+                                <span className="data">{dataFormatada}</span>
                             </div>
+
+                            {/* Título da lição */}
+                            <h3 className="titulo-licao">{licao.titulo_licao}</h3>
+
+                            {/* Descrição */}
+                            <p className="descricao">{licao.descricao_licao}</p>
+
+                            {/* Autor */}
+                            <p className="autor">{licao.name}</p>
                         </section>
-                    )
+                    );
                 })}
             </section>
+
             <div className="botoes">
-                <button onClick={CarregarLicoes}>Carregar lições</button>
+                <button onClick={CarregarLicoes}>{loading ? "Carregando..." : "Carregar lições"}</button>
                 <button onClick={ShowModalAdd}>
                     {modalAdd ? "Fechar" : "Adicionar Lição"}
                 </button>
             </div>
-            {modalAdd && (
-                <Add
-                    onClose={closeModalAdd}
-                    school="Benedito"
-                />
-            )}
-            {modalDel && (
-                <Del
-                    onClose={closeModalDel}
-                    nameLicao={modalDel}
-                    school="Benedito"
-                />
-            )}
+
+            {modalAdd && <Add onClose={closeModalAdd} school={page} />}
+            {modalDel && <Del onClose={closeModalDel} nameLicao={modalDel} school={page} />}
         </main>
     )
 }

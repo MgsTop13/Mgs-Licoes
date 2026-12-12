@@ -1,24 +1,22 @@
 .header1 {
     display: flex;
-    justify-content: space-evenly;
+    gap: 35%;
     align-items: center;
     text-align: center;
     background-color: #20606F;
     height: 80px;
-    border-bottom: 3px solid black;
-    box-shadow: 0px 5px 20px black;
+    border-bottom: 3px solid #0a2e33;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
 
-    .login {
-        .Link {
-            color: #110b11;
-            text-decoration: none;
-        }
+    .link {
+        margin-left: 5%;
+        color: #110b11;
+        text-decoration: none;
     }
-
 
     .PageAtual {
         border-radius: 25px;
-        background-color: #5fad56;
+        background-color: #2E8B57;
         padding: 10px 20px;
         text-align: center;
         border: 1px solid black;
@@ -28,17 +26,43 @@
         h1 {
             font-size: 1.2rem;
             margin: 0;
+        }
+    }
+}
 
-            .Link {
-                color: #110b11;
-                text-decoration: none;
-            }
+.header1-home{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    background-color: #20606F;
+    height: 80px;
+    border-bottom: 3px solid #0a2e33;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.5);
+
+    .PageAtual {
+        border-radius: 25px;
+        background-color: #2E8B57;
+        padding: 10px 20px;
+        text-align: center;
+        border: 1px solid black;
+        box-shadow: -2px 4px 3px black;
+        max-width: 35%;
+
+        h1 {
+            font-size: 1.2rem;
+            margin: 0;
         }
     }
 }
 
 @media (max-width: 768px) {
     .header1 {
+        flex-direction: row;
+        font-size: 10px;
+    }
+
+    .header1-home {
         flex-direction: row;
         font-size: 10px;
     }
